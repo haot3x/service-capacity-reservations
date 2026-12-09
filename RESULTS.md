@@ -1,9 +1,9 @@
 # Local Prototype Results
 
 Author: Ted (@haot3x)
-Recorded local run: 2026-11-17
+Recorded local run: 2026-12-09
 
-The capacity-reservation baseline, ASF consumer integration and test-only tender-admission model plus the actual ERC-8469 auction integration pass **91 local tests**. The ASF tests run the actual revision-10 reference registries, pinned to commit `79ffaa514d4ac492bfb8a85cf5962b61ed68e062`. The twelve added admission cases use the real ledger with a modeled award outcome and target. This is local application evidence, not independent interoperability, an audit, or approval of a new ERC.
+The capacity-reservation baseline, ASF consumer integration and test-only tender-admission model plus the actual ERC-8469 auction integration pass **94 local tests**. The ASF tests run the actual revision-14 reference registries, pinned to the ERC-8468 assets at ethereum/ERCs commit `c0e864e588fcd398543f54f07e967702ea4fd813`. The twelve added admission cases use the real ledger with a modeled award outcome and target. This is local application evidence, not independent interoperability, an audit, or approval of a new ERC.
 
 ## Recorded run
 
@@ -11,21 +11,21 @@ Command: `bash scripts/check.sh`, with `FORGE_BIN` selecting the native Forge ex
 
 | Check | Result |
 |---|---|
-| Vendored dependency integrity | 16 files match the pinned manifest; also compared byte-for-byte to the upstream checkout |
+| Vendored dependency integrity | 16 files match the pinned manifest; the 15 upstream files were fetched byte-for-byte from the pinned commit |
 | Canonical policy documents | 3 byte representations match readable JSON; parameters/profile references agree |
 | JSON Schema validation (2 November) | Specification and profile passed the revision-8 upstream schemas with jsonschema 4.26.0 |
 | Locked npm installation with install scripts disabled | Passed |
 | `forge fmt --check` | Passed; vendored source deliberately excluded |
 | Solidity 0.8.26 build, Cancun, optimizer 200 | Passed |
 | Reservation and signed-hold tests | 30 passed |
-| ASF integration tests | 36 passed |
+| ASF integration tests | 39 passed |
 | Tender admission cases | 12 passed |
 | Fuzz tests | 256 quantity cases, 256 adopter-suspension cases and 256 standing-stop cases |
 | Stateful inventory/escrow invariant | Passed: 128 sequences, depth 64, 8,192 handler calls |
 | Real auction + inventory + escrow integration | 12 passed |
-| Final total | 91 passed; 0 failed; 0 skipped |
+| Final total | 94 passed; 0 failed; 0 skipped |
 | Fuzz seed | `0x20261026` |
-| Targeted mutation checks | Restoring only the revision-9 lifecycle fails all three new revision-10 cases. The revision-10 source was restored before the full run. Earlier mutation logs are historical, not rerun. |
+| Targeted mutation checks | Restoring the revision-10 vendor files fails all three new revision-11-to-14 cases. The revision-14 files were restored before the full run. Earlier mutation logs are historical, not rerun. |
 | Forge | 1.7.1, commit `4072e48705af9d93e3c0f6e29e93b5e9a40caed8` |
 | OpenZeppelin Contracts | 5.4.0, locked npm dependency |
 
