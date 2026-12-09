@@ -7,7 +7,7 @@ The local capacity prototype now has an optional ASF-guarded market. It uses the
 
 ## Version boundary
 
-This snapshot pins revision 10 at commit `79ffaa514d4ac492bfb8a85cf5962b61ed68e062`. The compiled binding-registry interface ID is `0xcff7f826`, checked against the actual registry in the integration suite. No Sepolia deployment is claimed here.
+This snapshot pins revision 14, the ERC-8468 assets at ethereum/ERCs commit `c0e864e588fcd398543f54f07e967702ea4fd813`. The compiled binding-registry interface ID is `0xcff7f826`, checked against the actual registry in the integration suite. No Sepolia deployment is claimed here.
 
 Gary confirmed the separation of provider safety controls and pre-existing buyer escrow rights in [the discussion](https://ethereum-magicians.org/t/erc-8468-agent-safety-framework-asf/30073/15).
 
@@ -17,6 +17,8 @@ Revision 9 permits an intervener to widen an already-suspended record in one tra
 
 Revision 10 also permits a standing stop through a terminated record, without changing the terminal record. A response document belongs to the account in `suspendedBy`: takeover clears the provider's document when the guardian supplies none, and another intervener can write only its own stop's document. Three new capacity cases check delivery/refund behavior through a terminated sibling, continuation only after the named guardian explicitly lifts its stop, and refusal while the record still has an uninterpreted response document. The profile and its committed policy hashes remain unchanged. The upstream findings and fix are credited to it44 and Gary.
 
+Revisions 11 to 14 change who may resume a record after an intervener's stop is lifted, and what set a record carries; the interface ID stays `0xcff7f826` and the profile and its committed policy hashes are unchanged. All 91 earlier tests pass unchanged against revision 14. Gary noted that none of them reached the changed paths, so three cases now do, each of which fails against revision 10: after the named guardian lifts its stop the record stays Suspended and delivery stays closed until the provider itself resumes it (revision 11; revision 10 reverts with `NotAuthorized`); a record released by one intervener and taken over by the guardian carries only the guardian's set, so once the guardian lifts its stop the essential-only continuation opens (revision 12); and while the guardian holds a record, the provider's resume withdraws only the provider's own share and leaves the guardian's full stop in force (revision 14). The rules are Gary's, from reviews by Zealynx.
+
 ## What is connected
 
 `ASFCapacityMarket` extends the direct booking adapter. A guarded pool must name this contract as its **only** adapter; the provider permanently selects one safety binding before any hold can be created. This prevents an unguarded adapter or a replacement binding from bypassing a stop on that pool. Other pools and off-chain work remain outside the guarantee.
@@ -25,7 +27,7 @@ The consumer fixes specification version 1, its canonical document hash, the req
 
 The authority reference is checked against the actual pool provider, chain, registry and pool ID. It is not accepted as a self-authenticating claim. The scope also includes the market address. Only the trusted, pinned reference registries are supported by this experiment; the consumer does not authenticate arbitrary registry implementations merely because they expose the same interface.
 
-Source: https://github.com/garyyang-finchip/agent-safety-framework/tree/79ffaa514d4ac492bfb8a85cf5962b61ed68e062
+Source: https://github.com/ethereum/ERCs/tree/c0e864e588fcd398543f54f07e967702ea4fd813/assets/erc-8468
 
 Discussion: https://ethereum-magicians.org/t/30073
 
@@ -78,6 +80,8 @@ Historical revision-8 negative controls separate the upstream fix from our stric
 For revision 9, restoring only the revision-8 lifecycle makes all three new integration cases fail with `InvalidState()`. Restoring the pinned revision-9 file passes all 88 tests. The earlier evaluator and strict-policy mutations were not rerun. See [the negative control](./evidence/asf-v9-old-lifecycle-negative-control.txt) and [the recorded 15 November run](./evidence/2026-11-15-asf-v9-check.txt).
 
 The current revision-10 suite passes 91 tests. Restoring only the revision-9 lifecycle makes all three new cases fail (two document-ownership assertions and the terminated-record transition). The dependency was restored before the full check. See [the negative control](./evidence/asf-v10-old-lifecycle-negative-control.txt) and [the current run](./evidence/2026-11-17-asf-v10-check.txt). This is local execution evidence; Gary's Sepolia deployment is a separate record that we did not replay.
+
+The current revision-14 suite passes 94 tests. With only the revision-10 vendor files restored, the three new cases fail (two with `NotAuthorized()`, one with the record still owned by the first intervener). See [the negative control](./evidence/asf-v14-old-lifecycle-negative-control.txt) and [the current run](./evidence/2026-12-09-asf-v14-check.txt).
 
 ## What this proves, and what remains
 

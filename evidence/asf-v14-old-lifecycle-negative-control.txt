@@ -1,0 +1,21 @@
+Compiling 9 files with Solc 0.8.26
+Solc 0.8.26 finished in 1.67s
+Compiler run successful!
+
+Ran 3 tests for test/ASFCapacity.t.sol:ASFCapacityTest
+[FAIL: NotAuthorized()] test_ASFRev11LiftedStopReturnsTheRecordToTheProvider() (gas: 1710724)
+[FAIL: address mismatch] test_ASFRev12ReleasedRecordStartsAfreshForTheNextIntervener() (gas: 2502114)
+[FAIL: NotAuthorized()] test_ASFRev14ProviderResumeWithdrawsItsShareWhileTheGuardianHolds() (gas: 1675678)
+Suite result: FAILED. 0 passed; 3 failed; 0 skipped; finished in 3.07ms (4.14ms CPU time)
+
+Ran 1 test suite in 3.93ms (3.07ms CPU time): 0 tests passed, 3 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 3 failing tests in test/ASFCapacity.t.sol:ASFCapacityTest
+[FAIL: NotAuthorized()] test_ASFRev11LiftedStopReturnsTheRecordToTheProvider() (gas: 1710724)
+[FAIL: address mismatch] test_ASFRev12ReleasedRecordStartsAfreshForTheNextIntervener() (gas: 2502114)
+[FAIL: NotAuthorized()] test_ASFRev14ProviderResumeWithdrawsItsShareWhileTheGuardianHolds() (gas: 1675678)
+
+Encountered a total of 3 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 3 failed tests

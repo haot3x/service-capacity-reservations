@@ -882,6 +882,98 @@ contract ASFCapacityTest is TestSupport {
         _sums();
     }
 
+    // ----- revisions 11 to 14: paths the consumer can observe that earlier tests did not reach -----
+
+    function _twoInterveners(bytes32 salt, address other) private returns (uint256 id) {
+        address[] memory adapters = new address[](1);
+        adapters[0] = address(market);
+        pool = _pool(adapters);
+        T.BindingInput memory i = _input(pool, bytes32(0), salt);
+        i.interveners = new T.Intervener[](2);
+        i.interveners[0] = T.Intervener(guardian, T.RIGHT_ALL);
+        i.interveners[1] = T.Intervener(other, T.RIGHT_SUSPEND);
+        vm.prank(PROVIDER);
+        leaf = safety.adopt(i);
+        vm.prank(PROVIDER);
+        market.configureSafety(pool, leaf);
+        id = _book();
+        vm.warp(START);
+        _admit(id);
+    }
+
+    function test_ASFRev11LiftedStopReturnsTheRecordToTheProvider() public {
+        uint256 id = _book();
+        vm.warp(START);
+        _admit(id);
+        _pause(leaf, T.RESTRICT_FULL_STOP);
+        vm.prank(PROVIDER);
+        vm.expectRevert();
+        safety.resume(leaf, bytes32(0)); // held while the guardian's stop stands
+        _liftStop(guardian);
+        // Lifting reopens nothing: the record stays Suspended and delivery stays closed.
+        eq(uint256(safety.bindingOf(leaf).state), uint256(T.BindingState.Suspended));
+        vm.prank(PROVIDER);
+        vm.expectPartialRevert(ASFCapacityMarket.SafetyDenied.selector);
+        market.submit(id, keccak256("released, not resumed"));
+        // Revision 10 reverted here with NotAuthorized: the record is the provider's again.
+        vm.prank(PROVIDER);
+        safety.resume(leaf, bytes32(0));
+        vm.prank(PROVIDER);
+        market.submit(id, keccak256("provider resumed"));
+        _sums();
+    }
+
+    function test_ASFRev12ReleasedRecordStartsAfreshForTheNextIntervener() public {
+        address other = address(0x0A11);
+        uint256 id = _twoInterveners(keccak256("released then taken over"), other);
+        vm.prank(other);
+        safety.suspend(leaf, T.RESTRICT_FULL_STOP, bytes32(0), bytes32(0));
+        vm.prank(other);
+        safety.liftStop(
+            PROVIDER, ASFKeys.accountSubjectKey(PROVIDER), address(specs), specId, other, bytes32(0)
+        );
+        // The guardian takes the released record over before the provider resumes it.
+        _pause(leaf, T.RESTRICT_ESSENTIAL_ONLY);
+        T.Binding memory record = safety.bindingOf(leaf);
+        eq(record.suspendedBy, guardian);
+        // Revision 11 kept the withdrawn FULL_STOP here, as if the order of resumption mattered.
+        eq(record.restrictions, T.RESTRICT_ESSENTIAL_ONLY);
+        vm.prank(PROVIDER);
+        vm.expectPartialRevert(ASFCapacityMarket.SafetyDenied.selector);
+        market.submit(id, keccak256("guardian stop stands"));
+        _liftStop(guardian);
+        // With no stop standing, the record's set is the guardian's alone, which this profile allows.
+        vm.prank(PROVIDER);
+        market.submit(id, keccak256("essential continuation"));
+        _sums();
+    }
+
+    function test_ASFRev14ProviderResumeWithdrawsItsShareWhileTheGuardianHolds() public {
+        uint256 id = _book();
+        vm.warp(START);
+        _admit(id);
+        _selfPause(leaf, T.RESTRICT_ESSENTIAL_ONLY);
+        _pause(leaf, T.RESTRICT_FULL_STOP);
+        (,, uint8 flags) = market.safetyState(pool);
+        eq(flags, T.RESTRICT_ESSENTIAL_ONLY | T.RESTRICT_FULL_STOP);
+        // The provider's resume withdraws its own share and leaves the guardian's hold.
+        vm.prank(PROVIDER);
+        safety.resume(leaf, bytes32(0));
+        T.Binding memory record = safety.bindingOf(leaf);
+        eq(uint256(record.state), uint256(T.BindingState.Suspended));
+        eq(record.restrictions, T.RESTRICT_FULL_STOP);
+        vm.prank(PROVIDER);
+        vm.expectRevert(); // nothing left of its share to withdraw
+        safety.resume(leaf, bytes32(0));
+        vm.prank(PROVIDER);
+        vm.expectPartialRevert(ASFCapacityMarket.SafetyDenied.selector);
+        market.submit(id, keccak256("guardian holds"));
+        _resume(leaf);
+        vm.prank(PROVIDER);
+        market.submit(id, keccak256("guardian resumed"));
+        _sums();
+    }
+
     function testDemo_ASFSuspensionKeepsRefundAndExplicitContinuationDistinct() public {
         uint256 cancelId = _book();
         uint256 workId = _book();
