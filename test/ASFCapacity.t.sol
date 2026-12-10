@@ -974,6 +974,38 @@ contract ASFCapacityTest is TestSupport {
         _sums();
     }
 
+    function _guardianOverProviderShare() private returns (uint256 id) {
+        id = _book();
+        vm.warp(START);
+        _admit(id);
+        _selfPause(leaf, T.RESTRICT_DERISK_ONLY);
+        _pause(leaf, T.RESTRICT_FULL_STOP);
+    }
+
+    function test_ASFRev15LiftStopEndsOnlyTheGuardianResponse() public {
+        uint256 id = _guardianOverProviderShare();
+        _liftStop(guardian);
+        // The provider's own suspension stays in force after the guardian lifts its stop.
+        T.Binding memory record = safety.bindingOf(leaf);
+        eq(uint256(record.state), uint256(T.BindingState.Suspended));
+        yes(record.restrictions & T.RESTRICT_DERISK_ONLY != 0);
+        vm.prank(PROVIDER);
+        vm.expectPartialRevert(ASFCapacityMarket.SafetyDenied.selector);
+        market.submit(id, keccak256("provider share stands"));
+        _sums();
+    }
+
+    function test_ASFRev15GuardianResumeReopensTheRecordOutright() public {
+        uint256 id = _guardianOverProviderShare();
+        _resume(leaf);
+        // Resume also reopens the record, the provider's share included.
+        eq(uint256(safety.bindingOf(leaf).state), uint256(T.BindingState.Active));
+        yes(_stop().bindingId == bytes32(0));
+        vm.prank(PROVIDER);
+        market.submit(id, keccak256("guardian reopened"));
+        _sums();
+    }
+
     function testDemo_ASFSuspensionKeepsRefundAndExplicitContinuationDistinct() public {
         uint256 cancelId = _book();
         uint256 workId = _book();

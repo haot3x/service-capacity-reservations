@@ -2,7 +2,7 @@
 
 Source: ERC-8468 assets in https://github.com/ethereum/ERCs
 
-Commit: `c0e864e588fcd398543f54f07e967702ea4fd813` (revision 14, the merge of ethereum/ERCs#2321)
+Commit: `c0e864e588fcd398543f54f07e967702ea4fd813` (revision 14, the merge of ethereum/ERCs#2321). Revision 15, ethereum/ERCs#2343 at `ed4af2a2af682a18f17a994525372e7030f91c7d`, changed only `ERCS/erc-8468.md`; the assets are identical, so this pin is current.
 
 Contracts: https://github.com/ethereum/ERCs/tree/c0e864e588fcd398543f54f07e967702ea4fd813/assets/erc-8468/contracts
 

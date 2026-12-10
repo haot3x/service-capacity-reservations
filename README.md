@@ -8,7 +8,7 @@ A local Solidity prototype for selling ten research-report admissions through tw
 
 Repository: https://github.com/haot3x/service-capacity-reservations
 
-ASF compatibility is pinned to **revision 14**, ethereum/ERCs commit `c0e864e588fc` (ERC-8468 assets). Standing guardian stops deny covered provider actions, while pre-existing buyer recovery and settlement retain their own authorization. See [the version boundary](./ASF-INTEGRATION.md#version-boundary).
+ASF compatibility is pinned to **revision 14**, ethereum/ERCs commit `c0e864e588fc` (ERC-8468 assets); revision 15 changed only the text, so the pinned contracts are current. Standing guardian stops deny covered provider actions, while pre-existing buyer recovery and settlement retain their own authorization. See [the version boundary](./ASF-INTEGRATION.md#version-boundary).
 
 The [tender-admission experiment](./TENDER-ADMISSION.md) adds twelve tests for ERC-8469's separate capacity-extension boundary: reserve before admitting a bid, reject a competing tender early, and preserve the winner's reservation during atomic target binding. It uses the real inventory ledger with test-only award outcomes and target accounting.
 
@@ -37,7 +37,7 @@ Expected demo:
 5. Buyer accepts the six-report order, paying the provider 600 raw token units.
 6. The four-report order times out and refunds its buyer. Consumed quota remains ten.
 
-See [RESULTS.md](./RESULTS.md) for recorded checks and [the 9 December run](./evidence/2026-12-09-asf-v14-check.txt) for the output. The same checks run in [GitHub Actions](https://github.com/haot3x/service-capacity-reservations/actions/workflows/test.yml); see that page for the current remote result. The current run passes **94 tests**, including **39 ASF integration tests**, **12 tender-admission cases** and **12 real-auction integration cases**. See [ASF-INTEGRATION.md](./ASF-INTEGRATION.md) for the action matrix, authority boundaries and optional JSON Schema validation command.
+See [RESULTS.md](./RESULTS.md) for recorded checks and [the 10 December run](./evidence/2026-12-10-asf-v15-check.txt) for the output. The same checks run in [GitHub Actions](https://github.com/haot3x/service-capacity-reservations/actions/workflows/test.yml); see that page for the current remote result. The current run passes **96 tests**, including **41 ASF integration tests**, **12 tender-admission cases** and **12 real-auction integration cases**. See [ASF-INTEGRATION.md](./ASF-INTEGRATION.md) for the action matrix, authority boundaries and optional JSON Schema validation command.
 
 ## Components
 

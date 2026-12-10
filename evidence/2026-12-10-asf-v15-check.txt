@@ -1,0 +1,142 @@
+# ASF revision 15 check, 2026-12-10
+# Vendor pin unchanged: revision 15 (ethereum/ERCs#2343, merge ed4af2a2af682a18f17a994525372e7030f91c7d) changes only ERCS/erc-8468.md; assets/erc-8468 is identical to c0e864e.
+No files changed, compilation skipped
+
+Ran 4 tests for test/Reservations.t.sol:SignedHoldsTest
+[PASS] test_ERC1271ContractBuyerCanAuthorizeHold() (gas: 558891)
+[PASS] test_RelayerCannotAlterTermsOrReplaySignature() (gas: 344723)
+[PASS] test_SignatureExpiryIsExclusive() (gas: 28549)
+[PASS] test_SignaturesAreBoundToChainAndMarket() (gas: 2384989)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 4.43ms
+
+Ran 12 tests for test/RealTenderCapacity.t.sol:RealTenderCapacityTest
+[PASS] test_ActualAwardFundsOriginalReservationAndPaysForDelivery() (gas: 1446149)
+[PASS] test_BuyerCancellationReturnsActualEscrowAndCapacityOnce() (gas: 1359407)
+[PASS] test_CannotBypassAdmissionOrReleaseLiveBid() (gas: 954593)
+[PASS] test_ConsumedWorkTimeoutRefundDoesNotRestoreCapacity() (gas: 1388154)
+[PASS] test_CoreRejectionRollsBackPrecommitHoldAndCanRetry() (gas: 1211879)
+[PASS] test_FailedPaymentRollsBackOrderAndCapacityThenRetrySucceeds() (gas: 1744258)
+[PASS] test_LateAwardCannotExecuteAndUnfinalizedTenderCannotStrandPrefund() (gas: 994386)
+[PASS] test_LoserReleaseRequiresFinalAwardAndCannotReplay() (gas: 1806657)
+[PASS] test_PaymentCallbackCannotReenterSettlement() (gas: 1514954)
+[PASS] test_ProviderAndTermsMustMatchTheCommittedService() (gas: 804080)
+[PASS] test_SecondTenderCannotCommitSameCapacity() (gas: 1373839)
+[PASS] test_VoidReleasesCapacityAndRefundsOnlyOriginalBuyer() (gas: 890089)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 196.97ms
+
+Ran 12 tests for test/TenderAdmission.t.sol:TenderAdmissionTest
+[PASS] test_BidderCannotCancelLiveCommitmentThroughLedger() (gas: 332408)
+[PASS] test_ChangedTaskCannotUseOriginalReservation() (gas: 337748)
+[PASS] test_ExpiredHoldCannotBecomeExecutableAward() (gas: 295704)
+[PASS] test_FailedFundingCheckRollsBackTargetWriteAndPreservesHold() (gas: 495888)
+[PASS] test_LateFinalOutcomeCannotAwardExpiredCapacity() (gas: 295258)
+[PASS] test_LoserReleasesOnlyAfterFinalOutcome() (gas: 582211)
+[PASS] test_OnlyProviderCanCommitAndControllerCanSupplyOutcome() (gas: 335364)
+[PASS] test_SecondOverlappingTenderFailsBeforeCommitmentIsAccepted() (gas: 371675)
+[PASS] test_TargetFailurePreservesHold() (gas: 343077)
+[PASS] test_VoidReleasesReservation() (gas: 293318)
+[PASS] test_WinnerCannotReleaseBeforeOrAfterBinding() (gas: 420622)
+[PASS] test_WinnerRetainsSameReservationThroughTargetBinding() (gas: 415108)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 197.39ms
+
+Ran 26 tests for test/Reservations.t.sol:ReservationsTest
+[PASS] testDemo_TwoMarketsShareTenReportAdmissions() (gas: 1269297)
+[PASS] testFuzz_TwoMarketsCannotOverbook(uint8,uint8) (runs: 256, μ: 463321, ~: 525572)
+[PASS] test_2135InterfacesAndRealConsumptionBurnEvents() (gas: 694291)
+[PASS] test_AcceptAtSettlementDeadlineFailsThenRefunds() (gas: 642005)
+[PASS] test_AdmissionAtEndIsForbidden() (gas: 593691)
+[PASS] test_AuthorityAndBoundMarketAreEnforced() (gas: 717436)
+[PASS] test_CancelAtomicallyReturnsInventoryAndFundsExactlyOnce() (gas: 593057)
+[PASS] test_DirectLedgerReleaseStillAllowsRefundToBuyer() (gas: 583092)
+[PASS] test_EveryImmutableBindingFieldIsRecheckedBeforeConsumption() (gas: 944409)
+[PASS] test_ExactAdmissionWindowAndCancellationBoundaries() (gas: 692614)
+[PASS] test_FailedFundsOrNonExactTransferRollBackEverything() (gas: 1235706)
+[PASS] test_FailedOrderAdmissionRollsBackConsumption() (gas: 2705150)
+[PASS] test_FailedRefundRollsBackInventoryRelease() (gas: 636874)
+[PASS] test_HoldExpiryRequiresCleanupAndCannotConfirmAtDeadline() (gas: 602943)
+[PASS] test_IncompatibleBindingRollsBackFunding() (gas: 3694597)
+[PASS] test_InvalidHoldsAndUnknownRecords() (gas: 313113)
+[PASS] test_InvalidPoolParametersAndImmutableOffer() (gas: 397333)
+[PASS] test_LastUnitHasOnlyOneWinner() (gas: 534630)
+[PASS] test_NoAllowanceCannotConfirm() (gas: 578913)
+[PASS] test_OrderAndRequestReplayRejectedAndConsumeDataBound() (gas: 1522224)
+[PASS] test_PaymentCallbackCannotReenterConfirmationOrRefund() (gas: 697082)
+[PASS] test_ReceiptCustodyCannotBeDrainedByProviderApproval() (gas: 690987)
+[PASS] test_RefundCanAlsoExpireUnusedConfirmationAtomically() (gas: 582194)
+[PASS] test_RejectRefundsButDoesNotRestoreQuota() (gas: 648690)
+[PASS] test_ThirdPartyExpiryDoesNotStrandFunds() (gas: 609308)
+[PASS] test_WorkFailureRefundNeverReissuesConsumedQuota() (gas: 630576)
+Suite result: ok. 26 passed; 0 failed; 0 skipped; finished in 197.46ms
+
+Ran 41 tests for test/ASFCapacity.t.sol:ASFCapacityTest
+[PASS] testDemo_ASFSuspensionKeepsRefundAndExplicitContinuationDistinct() (gas: 2749688)
+[PASS] testFuzz_ASFAdopterSuspensionSetsHaveExplicitAdmissionAndContinuationPolicy(uint8) (runs: 256, μ: 2426144, ~: 2419084)
+[PASS] testFuzz_ASFStandingStopNeverAuthorizesContinuation(uint8) (runs: 256, μ: 2004132, ~: 2001695)
+[PASS] test_ASFActiveLifecycleUsesActualRegistriesAndPinnedDocuments() (gas: 1502784)
+[PASS] test_ASFAdopterCannotResumeGuardianPauseOrReplacePinnedBinding() (gas: 1417805)
+[PASS] test_ASFAlreadySubmittedResultRetainsBuyerSettlementAuthority() (gas: 1660613)
+[PASS] test_ASFAncestorWithExtraResumeKeyIsRejectedEvenIfLeafLooksValid() (gas: 1451390)
+[PASS] test_ASFAuthorityReferenceAndParentParametersAreChecked() (gas: 1828465)
+[PASS] test_ASFBindingExpiresBeforeOrderDeadlineAndBlocksResultSubmission() (gas: 2259121)
+[PASS] test_ASFEssentialOnlyDoesNotAuthorizeUnadmittedWork() (gas: 1329746)
+[PASS] test_ASFExpiryAtExactBoundaryClosesContinuationButNotRecovery() (gas: 1595342)
+[PASS] test_ASFFreshBindingRemainsStoppedAfterOriginalTermination() (gas: 798656)
+[PASS] test_ASFFullStopDominatesEssentialChildAndParentUnion() (gas: 1880416)
+[PASS] test_ASFFullStopPreservesBuyerCancellationButNotNewCommitments() (gas: 1438434)
+[PASS] test_ASFFullStopPreservesDirectReleaseAndThirdPartyExpiryRecovery() (gas: 2195645)
+[PASS] test_ASFMalformedCheckResponseIsUnknown() (gas: 1374133)
+[PASS] test_ASFMixedAdaptersCannotClaimPoolWideEnforcement() (gas: 2132080)
+[PASS] test_ASFNamedStopAndAncestorSetsAreBothReturned() (gas: 1077630)
+[PASS] test_ASFParentPauseBlocksHeldConfirmationWithoutTakingPayment() (gas: 978033)
+[PASS] test_ASFPaymentCallbackSuspensionRollsBackEntireConfirmation() (gas: 6827298)
+[PASS] test_ASFPublishedNewVersionCannotChangePinnedPoolPolicy() (gas: 1304369)
+[PASS] test_ASFRev10ExtraSuspenderCannotReplaceGuardianResponseDocument() (gas: 2723716)
+[PASS] test_ASFRev10StopThroughTerminatedSiblingBlocksDeliveryButKeepsRefund() (gas: 2765080)
+[PASS] test_ASFRev10TakeoverClearsProviderDocumentButKeepsGuardianGate() (gas: 1964984)
+[PASS] test_ASFRev11LiftedStopReturnsTheRecordToTheProvider() (gas: 1855530)
+[PASS] test_ASFRev12ReleasedRecordStartsAfreshForTheNextIntervener() (gas: 2865474)
+[PASS] test_ASFRev14ProviderResumeWithdrawsItsShareWhileTheGuardianHolds() (gas: 2004855)
+[PASS] test_ASFRev15GuardianResumeReopensTheRecordOutright() (gas: 1698253)
+[PASS] test_ASFRev15LiftStopEndsOnlyTheGuardianResponse() (gas: 1704569)
+[PASS] test_ASFRev9AtomicEscalationClosesContinuationAndResumeRestoresIt() (gas: 3348979)
+[PASS] test_ASFRev9EscalationPreservesCancellationAndDeadlineRefund() (gas: 2696478)
+[PASS] test_ASFRev9OtherSuspenderCannotPreemptNamedGuardian() (gas: 2963701)
+[PASS] test_ASFRevertingCheckNeverAuthorizesAndDoesNotStrandExpiredEscrow() (gas: 1377598)
+[PASS] test_ASFStandingEssentialStopStillClosesNarrowContinuation() (gas: 2583291)
+[PASS] test_ASFSuspendedLeafCannotMaskStandingStopFromTerminatedSibling() (gas: 2642619)
+[PASS] test_ASFTerminatedAncestorCannotBeTreatedAsContinuingSuspension() (gas: 1769859)
+[PASS] test_ASFUnavailableStopQueryClosesOptionalContinuation() (gas: 1545339)
+[PASS] test_ASFUnconfiguredPoolCannotHoldAndOnlyProviderCanConfigure() (gas: 417592)
+[PASS] test_ASFUninterpretedResponseDocumentClosesContinuation() (gas: 1597414)
+[PASS] test_ASFUnknownDependencyBlocksRiskAndPreservesRefundAuthority() (gas: 1414795)
+[PASS] test_ASFWrongDocumentOrUnsupportedRequiredProfileCannotDeploy() (gas: 405335)
+Suite result: ok. 41 passed; 0 failed; 0 skipped; finished in 197.46ms
+
+Ran 1 test for test/Invariants.t.sol:ReservationInvariants
+[PASS] invariant_InventoryReceiptsAndEscrowRemainConserved() (runs: 128, calls: 8192, reverts: 0)
+
+╭------------------+----------+-------+---------+----------╮
+| Contract         | Selector | Calls | Reverts | Discards |
++==========================================================+
+| LifecycleHandler | admit    | 945   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | advance  | 864   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | cancel   | 906   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | confirm  | 888   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | expire   | 953   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | finish   | 881   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | hold     | 962   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | refund   | 917   | 0       | 0        |
+|------------------+----------+-------+---------+----------|
+| LifecycleHandler | release  | 876   | 0       | 0        |
+╰------------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 3.69s
+
+Ran 6 test suites in 3.69s: 96 tests passed, 0 failed, 0 skipped (96 total tests)
