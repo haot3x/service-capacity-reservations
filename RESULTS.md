@@ -3,7 +3,7 @@
 Author: Ted (@haot3x)
 Recorded local run: 2026-12-09
 
-The capacity-reservation baseline, ASF consumer integration and test-only tender-admission model plus the actual ERC-8469 auction integration pass **94 local tests**. The ASF tests run the actual revision-14 reference registries, pinned to the ERC-8468 assets at ethereum/ERCs commit `c0e864e588fcd398543f54f07e967702ea4fd813`. The twelve added admission cases use the real ledger with a modeled award outcome and target. This is local application evidence, not independent interoperability, an audit, or approval of a new ERC.
+The capacity-reservation baseline, ASF consumer integration and test-only tender-admission model plus the actual ERC-8469 auction integration pass **96 local tests**. The ASF tests run the actual revision-14 reference registries, pinned to the ERC-8468 assets at ethereum/ERCs commit `c0e864e588fcd398543f54f07e967702ea4fd813`. The twelve added admission cases use the real ledger with a modeled award outcome and target. This is local application evidence, not independent interoperability, an audit, or approval of a new ERC.
 
 ## Recorded run
 
@@ -18,12 +18,12 @@ Command: `bash scripts/check.sh`, with `FORGE_BIN` selecting the native Forge ex
 | `forge fmt --check` | Passed; vendored source deliberately excluded |
 | Solidity 0.8.26 build, Cancun, optimizer 200 | Passed |
 | Reservation and signed-hold tests | 30 passed |
-| ASF integration tests | 39 passed |
+| ASF integration tests | 41 passed |
 | Tender admission cases | 12 passed |
 | Fuzz tests | 256 quantity cases, 256 adopter-suspension cases and 256 standing-stop cases |
 | Stateful inventory/escrow invariant | Passed: 128 sequences, depth 64, 8,192 handler calls |
 | Real auction + inventory + escrow integration | 12 passed |
-| Final total | 94 passed; 0 failed; 0 skipped |
+| Final total | 96 passed; 0 failed; 0 skipped |
 | Fuzz seed | `0x20261026` |
 | Targeted mutation checks | Restoring the revision-10 vendor files fails all three new revision-11-to-14 cases. The revision-14 files were restored before the full run. Earlier mutation logs are historical, not rerun. |
 | Forge | 1.7.1, commit `4072e48705af9d93e3c0f6e29e93b5e9a40caed8` |
